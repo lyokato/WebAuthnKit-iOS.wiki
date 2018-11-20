@@ -163,7 +163,7 @@ let fidoClient = WebAuthnClient(
 
 ### Authenticator
 
-AuthLiteは２つのtypeのauthenticatorを用意しています。
+WebAuthnKitは２つのtypeのauthenticatorを用意しています。
 
 **WebAuthn** で利用できるAuthenticatorには、　ClientとAuthenticatorが同じデバイス上で動くタイプである`Platform Authenticator`と、
 Clientが、`外部デバイスとしてのAuthenticator(YubiKeyのようなものをイメージしてください)`と連動するタイプである`Cross-Platform Authenticator`があります。
