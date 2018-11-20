@@ -22,7 +22,7 @@ I'll translate this document into English, later.
 
 ## Client Preparation
 
-まずはFIDOClientのオブジェクトを準備します。
+まずはWebAuthnClientのオブジェクトを準備します。
 
 ```swift
 import WebAuthnKit
