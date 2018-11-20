@@ -61,7 +61,7 @@ navigator.credentials.create({ publicKey })
   }
 ```
 
-SwiftでAuthLiteを使って同様の処理をするには、以下のようにして下さい。
+SwiftでWebAuthnKitを使って同様の処理をするには、以下のようにして下さい。
 
 ```swift
 
@@ -79,7 +79,7 @@ fidoClient.create(options).then { credential in
 
 JavaScriptのAPIとほぼ同じように書くことが出来ます。
 
-**WebAuthnKit**は **PromiseKit** を採用していて、**FIDOClient** の`create`メソッドは`Promise`を返します。
+**WebAuthnKit**は **PromiseKit** を採用していて、**WebAuthnClient** の`create`メソッドは`Promise`を返します。
 
 PromiseKitを使った全体の流れは以下のように記述できるでしょう。
 
