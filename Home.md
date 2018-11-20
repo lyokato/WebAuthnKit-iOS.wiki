@@ -1,0 +1,189 @@
+## WIP
+
+I'll translate this document into English, later.
+
+## Description
+
+このライブラリはiOSでWebAuthnを簡単に利用できるようにするためのものです。
+
+## 未実装の機能
+
+- [ ] Token Binding
+- [ ] Extensions
+
+## Key Algorithm Support
+
+- [x] RS256, RS384, RS512
+- [ ] PS256, PS384, PS512
+- [ ] ES256, ES384, ES512
+- [ ] ED256, ED384, ED512
+
+## Getting Started
+
+## Client Preparation
+
+まずはFIDOClientのオブジェクトを準備します。
+
+```swift
+import WebAuthnKit
+
+let fidoClient = WebAuthnClient(
+  origin:        "https://example.org",
+  authenticator: authenticator
+)
+```
+
+このように、最低限`origin`と`authenticator`を設定する必要があります。
+`authenticator`については後述します。
+
+## Registration
+
+まず鍵の登録です。
+
+Webブラウザの上で、JavaScriptを使ってWebAuthnの実装をするとき、以下のように記述されます。
+
+```javascript
+
+// サーバーから受け取ったパラメータ
+// 詳細は省略します。
+
+var publicKey = {
+  challenge: new Uint8Array(...)
+  rp: { ... },
+  user: { ...  },
+}
+
+navigator.credentials.create({ publicKey })
+  .then(function (newCredential) {
+    // 生成したパラメータをサーバーに送信して検証
+  }).catch(function (err) {
+    // エラー処理
+  }
+```
+
+SwiftでAuthLiteを使って同様の処理をするには、以下のようにして下さい。
+
+```swift
+
+var options = PublicKeyCreationOptions()
+options.challenge = [0x01, 0x02, ...]
+options.rpEntity.id = [0x01, 0x02, ...]
+options.rpEntity.name = "https://example.org"
+
+fidoClient.create(options).then { credential in
+  // 生成したパラメータをサーバーに送信して検証
+}.catch { error in
+  // エラー処理
+}
+```
+
+JavaScriptのAPIとほぼ同じように書くことが出来ます。
+
+**WebAuthnKit**は **PromiseKit** を採用していて、**FIDOClient** の`create`メソッドは`Promise`を返します。
+
+PromiseKitを使った全体の流れは以下のように記述できるでしょう。
+
+```swift
+firstly {
+
+  YourServiceHTTPClient.getRegistrationOptions()
+
+}.then { options in
+
+  fidoClient.create(options)
+
+}.then { credential in
+
+  YourServiceHTTPClient.postdRegistrationCredential(credential)
+
+}.done { resp
+
+  // 登録完了の旨をUIに反映
+
+}.catch { error in
+
+  // ...エラー処理
+
+}
+```
+
+処理の途中で中断したい場合は以下のように`cancel`メソッドを呼びます。
+
+```swift
+fidoClient.cancel()
+```
+
+待機中のPromiseのエラーとして、`ALError.cancelled`がディスパッチされます。
+
+
+## AUTHENTICATION
+
+認証時も登録時と同じように、ほぼJavaScriptのAPIと同じような書き方が出来ます。
+
+```swift
+
+firstly {
+
+  YourServiceHTTPClient.getAuthenticationOptions()
+
+}.then { options in
+
+  fidoClient.get(options)
+
+}.then { assertion in
+
+  YourServiceHTTPClient.postAssertion(assertion)
+
+}.done {
+
+  // 認証成功をUIに反映させる
+
+}.catch { error in
+
+  // ...エラー処理
+
+}
+
+```
+## SETUP
+
+全体の流れが把握できたでしょうか？
+
+もう一度最初に戻り、省略した箇所を説明していきます。
+
+
+```swift
+let fidoClient = WebAuthnClient(
+  origin:        "https://example.org",
+  authenticator: authenticator
+)
+```
+
+**WebAuthnClient** の初期化には`authenticator`が必要でした。
+
+### Authenticator
+
+AuthLiteは２つのtypeのauthenticatorを用意しています。
+
+**WebAuthn** で利用できるAuthenticatorには、　ClientとAuthenticatorが同じデバイス上で動くタイプである`Platform Authenticator`と、
+Clientが、`外部デバイスとしてのAuthenticator(YubiKeyのようなものをイメージしてください)`と連動するタイプである`Cross-Platform Authenticator`があります。
+
+
+WebAuthnKitでは、まずPlatformタイプの`InternalAuthenticator`が用意されています。
+
+iOSアプリ自体に`Client`,`Authenticator`両方が組み込まれます。鍵情報の保存にはKeyChainを使い、ユーザーの検証には`TouchID`や`FaceID`のようなiOS固有の機能を利用します。
+
+
+**WebAuthn** の`Cross-Platform Authenticator`では以下の３つのトランスポートタイプが定義されています
+
+- USB
+- NFC
+- BLE(Bluetooth LowEnergy)
+
+iOSの制限もあるため、WebAuthnKitでは`BLE`のみをサポートしています。
+
+## IntenralAuthenticator
+
+**WebAuthn**における`Authenticator`は鍵の発行や管理、ユーザーのVerificationやPresenceの確認などの責務を持ちます。
+
+## BLECentralAuthenticator
