@@ -123,7 +123,7 @@ firstly {
 fidoClient.cancel()
 ```
 
-待機中のPromiseのエラーとして、`ALError.cancelled`がディスパッチされます。
+待機中のPromiseのエラーとして、`WAKError.cancelled`がディスパッチされます。
 
 
 ## AUTHENTICATION
