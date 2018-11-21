@@ -67,8 +67,8 @@ SwiftでWebAuthnKitを使って同様の処理をするには、以下のよう�
 
 var options = PublicKeyCreationOptions()
 options.challenge = [0x01, 0x02, ...]
-options.rpEntity.id = [0x01, 0x02, ...]
-options.rpEntity.name = "https://example.org"
+options.rp.id = [0x01, 0x02, ...]
+options.rp.name = "https://example.org"
 
 fidoClient.create(options).then { credential in
   // 生成したパラメータをサーバーに送信して検証
