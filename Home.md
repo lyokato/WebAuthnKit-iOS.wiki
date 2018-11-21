@@ -22,6 +22,14 @@ I'll translate this document into English, later.
 
 ## Getting Started
 
+## Info.plist
+
+まず初めに、FaceIDを利用するために、Info.plistに項目を追加します。
+
+"Privacy - Face ID Usage Description"の項目を追加し、用途を書いておきましょう。
+
+実際に追加されるキーは`NSFaceIDUsageDescription`になります。
+
 ## Client Preparation
 
 まずはWebAuthnClientのオブジェクトを準備します。
