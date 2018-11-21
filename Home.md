@@ -10,6 +10,8 @@ I'll translate this document into English, later.
 
 - [ ] Token Binding
 - [ ] Extensions
+- [ ] BLE Authenticator
+- [ ] BLE Roaming Service
 
 ## Key Algorithm Support
 
