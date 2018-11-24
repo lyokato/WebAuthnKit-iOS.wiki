@@ -17,6 +17,10 @@ I'll translate this document into English, later.
 
 - ES256
 
+## Resident Key
+
+このライブラリではResidentKeyのみをサポートします。
+
 ## Getting Started
 
 ## Info.plist
