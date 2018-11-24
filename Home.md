@@ -15,10 +15,7 @@ I'll translate this document into English, later.
 
 ## Key Algorithm Support
 
-- [ ] RS256, RS384, RS512
-- [ ] PS256, PS384, PS512
-- [x] ES256, ES384, ES512
-- [ ] ED256, ED384, ED512
+- ES256
 
 ## Getting Started
 
@@ -37,7 +34,7 @@ I'll translate this document into English, later.
 ```swift
 import WebAuthnKit
 
-let fidoClient = WebAuthnClient(
+let client = WebAuthnClient(
   origin:        "https://example.org",
   authenticator: authenticator
 )
@@ -80,7 +77,7 @@ options.challenge = [0x01, 0x02, ...]
 options.rp.id = [0x01, 0x02, ...]
 options.rp.name = "https://example.org"
 
-fidoClient.create(options).then { credential in
+client.create(options).then { credential in
   // 生成したパラメータをサーバーに送信して検証
 }.catch { error in
   // エラー処理
