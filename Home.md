@@ -32,7 +32,7 @@ self.webAuthnClient = WebAuthnClient(
 )
 ```
 
-## Credential Registration Flow
+## Registration Flow
 
 With a flow which is described in following documents, 
 WebAuthnClient creates a credential if success.
@@ -109,7 +109,7 @@ self.webAuthnClient.cancel()
 
 `WAKError.cancelled` will be dispatched as an Error of waiting Promise.
 
-### AUTHENTICATION
+### Authentication Flow
 
 With a flow which is described in following documents, 
 WebAuthnClient finds credentials, let user to select one (if multiple), and signs the response with it.
