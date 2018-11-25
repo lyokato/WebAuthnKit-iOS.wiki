@@ -29,7 +29,7 @@ This library force to use resident-key
 
 ### Info.plist
 
-At first modify your Info.plist for FaceID permission.
+Beforehand, modify your Info.plist for FaceID permission.
 
 Add `Privacy - Face ID Usage Description (NSFaceIDUsageDescription)` item, and write your purpose.
 
@@ -37,14 +37,17 @@ Add `Privacy - Face ID Usage Description (NSFaceIDUsageDescription)` item, and w
 
 ## Client Preparation
 
-まずはWebAuthnClientのオブジェクトを準備します。
+At first, compose your client object like following.
 
 ```swift
 import WebAuthnKit
 
-let client = WebAuthnClient(
-  origin:        "https://example.org",
-  authenticator: authenticator
+let userConsentUI = UserConsentUI(viewController: self)
+let authenticator = InternalAuthenticator(ui: self.userConsentUI)
+        
+self.webAuthnClient = WebAuthnClient(
+    origin:        "https://example.org",
+    authenticator: authenticator
 )
 ```
 
