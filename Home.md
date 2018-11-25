@@ -51,44 +51,42 @@ self.webAuthnClient = WebAuthnClient(
 )
 ```
 
-## Registration
+## Credential Registration Flow
 
-まず鍵の登録です。
 
-Webブラウザの上で、JavaScriptを使ってWebAuthnの実装をするとき、以下のように記述されます。
+Described in following documents,
 
-```javascript
+- https://www.w3.org/TR/webauthn/#createCredential
+- https://www.w3.org/TR/webauthn/#op-make-cred
 
-// サーバーから受け取ったパラメータ
-// 詳細は省略します。
-
-var publicKey = {
-  challenge: new Uint8Array(...)
-  rp: { ... },
-  user: { ...  },
-}
-
-navigator.credentials.create({ publicKey })
-  .then(function (newCredential) {
-    // 生成したパラメータをサーバーに送信して検証
-  }).catch(function (err) {
-    // エラー処理
-  }
-```
-
-SwiftでWebAuthnKitを使って同様の処理をするには、以下のようにして下さい。
 
 ```swift
-
-var options = PublicKeyCreationOptions()
-options.challenge = [0x01, 0x02, ...]
-options.rp.id = [0x01, 0x02, ...]
-options.rp.name = "https://example.org"
+var options = PublicKeyCredentialCreationOptions()
+options.challenge = Bytes.fromHex(challenge) // must be Array<UInt8>
+options.user.id = Bytes.fromString(userId) // must be Array<UInt8>
+options.user.name = userName
+options.user.displayName = displayName
+options.user.icon = iconURL
+options.rp.id = "https://example.org"
+options.rp.name = ""
+        
+        if let iconURL = self.rpIconURLText.text {
+            if !iconURL.isEmpty {
+                options.rp.icon = iconURL
+            }
+        }
+        
+options.attestation = attestation
+options.addPubKeyCredParam(alg: .es256)
+options.authenticatorSelection = AuthenticatorSelectionCriteria(
+    requireResidentKey: requireResidentKey,
+    userVerification: verification
+)
 
 client.create(options).then { credential in
-  // 生成したパラメータをサーバーに送信して検証
+  // sent parameters to your server
 }.catch { error in
-  // エラー処理
+  // error handling
 }
 ```
 
