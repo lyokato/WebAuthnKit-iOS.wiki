@@ -2,9 +2,13 @@
 
 I'll translate this document into English, later.
 
-## Description
+## WebAuthnKit
 
 This library provides you a way to handle W3C Web Authentication API (a.k.a. WebAuthN / FIDO 2.0) easily. 
+
+#### Demo App
+
+![webauthreg_5](https://user-images.githubusercontent.com/30877/48976478-bc1f5f00-f0cb-11e8-88ef-c6d7704b40b4.gif)
 
 ## Getting Started
 
