@@ -4,7 +4,9 @@ I'll translate this document into English, later.
 
 ## Description
 
-このライブラリはiOSでWebAuthnを簡単に利用できるようにするためのものです。
+This library provides you a way to handle WebAuthn flow easily.
+
+https://www.w3.org/TR/webauthn/
 
 ## 未実装の機能
 
