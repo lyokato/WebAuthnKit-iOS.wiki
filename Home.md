@@ -4,9 +4,7 @@ I'll translate this document into English, later.
 
 ## Description
 
-This library provides you a way to handle WebAuthn flow easily.
-
-W3C Web Authentication API (a.k.a. WebAuthN / FIDO 2.0) 
+This library provides you a way to handle W3C Web Authentication API (a.k.a. WebAuthN / FIDO 2.0) 
 
 ## Getting Started
 
