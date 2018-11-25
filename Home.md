@@ -54,7 +54,8 @@ self.webAuthnClient = WebAuthnClient(
 ## Credential Registration Flow
 
 
-Described in following documents,
+With a flow which is described in following documents, 
+WebAuthnClient creates a credential if success.
 
 - https://www.w3.org/TR/webauthn/#createCredential
 - https://www.w3.org/TR/webauthn/#op-make-cred
@@ -84,7 +85,8 @@ client.create(options).then { credential in
 }
 ```
 
-JavaScriptのAPIとほぼ同じように書くことが出来ます。
+Each option-parameter corresponds to JavaScript API implemented on web-browsers.
+
 
 **WebAuthnKit**は **PromiseKit** を採用していて、**WebAuthnClient** の`create`メソッドは`Promise`を返します。
 
