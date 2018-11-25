@@ -43,7 +43,7 @@ At first, compose your client object like following.
 import WebAuthnKit
 
 let userConsentUI = UserConsentUI(viewController: self)
-let authenticator = InternalAuthenticator(ui: self.userConsentUI)
+let authenticator = InternalAuthenticator(ui: userConsentUI)
         
 self.webAuthnClient = WebAuthnClient(
     origin:        "https://example.org",
