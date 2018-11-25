@@ -27,11 +27,11 @@ This library force to use resident-key
 
 ## Getting Started
 
-## Info.plist
+### Info.plist
 
-まず初めに、FaceIDを利用するために、Info.plistに項目を追加します。
+At first modify your Info.plist for FaceID permission.
 
-"Privacy - Face ID Usage Description"の項目を追加し、用途を書いておきましょう。
+Add `Privacy - Face ID Usage Description` item.
 
 実際に追加されるキーは`NSFaceIDUsageDescription`になります。
 
