@@ -88,12 +88,14 @@ client.create(options).then { credential in
 Each option-parameter corresponds to JavaScript API implemented on web-browsers.
 
 
-### Flow With Promise
+### Flow with PromiseKit
 
 WebAuthnKit currently adopt PromiseKit, so, 
 whole registration process can be written like this.
 
 ```swift
+import PromiseKit
+
 firstly {
 
   self.yourServiceHTTPClient.getRegistrationOptions()
