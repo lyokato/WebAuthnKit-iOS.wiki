@@ -158,43 +158,11 @@ firstly {
 }
 
 ```
-## SETUP
 
-全体の流れが把握できたところで、もう一度最初に戻り、省略した箇所を説明していきます。
+## LICENSE
 
+MIT-LICENSE
 
-```swift
-let fidoClient = WebAuthnClient(
-  origin:        "https://example.org",
-  authenticator: authenticator
-)
-```
+## Author
 
-**WebAuthnClient** の初期化には`authenticator`が必要でした。
-
-### Authenticator
-
-WebAuthnKitは２つのtypeのauthenticatorを用意しています。
-
-**WebAuthn** で利用できるAuthenticatorには、　ClientとAuthenticatorが同じデバイス上で動くタイプである`Platform Authenticator`と、
-Clientが、`外部デバイスとしてのAuthenticator(YubiKeyのようなものをイメージしてください)`と連動するタイプである`Cross-Platform Authenticator`があります。
-
-
-WebAuthnKitでは、まずPlatformタイプの`InternalAuthenticator`が用意されています。
-
-iOSアプリ自体に`Client`,`Authenticator`両方が組み込まれます。鍵情報の保存にはKeyChainを使い、ユーザーの検証には`TouchID`や`FaceID`のようなiOS固有の機能を利用します。
-
-
-**WebAuthn** の`Cross-Platform Authenticator`では以下の３つのトランスポートタイプが定義されています
-
-- USB
-- NFC
-- BLE(Bluetooth LowEnergy)
-
-iOSの制限もあるため、WebAuthnKitでは`BLE`のみをサポートしています。
-
-## IntenralAuthenticator
-
-**WebAuthn**における`Authenticator`は鍵の発行や管理、ユーザーのVerificationやPresenceの確認などの責務を持ちます。
-
-## BLECentralAuthenticator
+Lyo Kaot <lyo.kato __at__ gmail.com>
