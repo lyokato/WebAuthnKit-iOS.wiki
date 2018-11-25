@@ -8,18 +8,20 @@ This library provides you a way to handle WebAuthn flow easily.
 
 https://www.w3.org/TR/webauthn/
 
-## Features not implemented yet
+## Features
+
+### Not implemented yet
 
 - [ ] Token Binding
 - [ ] Extensions
 - [ ] BLE Authenticator
 - [ ] BLE Roaming Service
 
-## Key Algorithm Support
+### Key Algorithm Support
 
 - ES256
 
-## Resident Key
+### Resident Key
 
 This library force to use resident-key
 
