@@ -121,10 +121,10 @@ firstly {
 }
 ```
 
-処理の途中で中断したい場合は以下のように`cancel`メソッドを呼びます。
+If you would like to stop while client is in progress, you can call `cancel` method.
 
 ```swift
-fidoClient.cancel()
+self.webAuthnClient.cancel()
 ```
 
 待機中のPromiseのエラーとして、`WAKError.cancelled`がディスパッチされます。
