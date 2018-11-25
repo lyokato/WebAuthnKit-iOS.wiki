@@ -51,9 +51,6 @@ self.webAuthnClient = WebAuthnClient(
 )
 ```
 
-このように、最低限`origin`と`authenticator`を設定する必要があります。
-`authenticator`については後述します。
-
 ## Registration
 
 まず鍵の登録です。
