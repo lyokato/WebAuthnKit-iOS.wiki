@@ -66,20 +66,14 @@ options.challenge = Bytes.fromHex(challenge) // must be Array<UInt8>
 options.user.id = Bytes.fromString(userId) // must be Array<UInt8>
 options.user.name = userName
 options.user.displayName = displayName
-options.user.icon = iconURL
+options.user.icon = iconURL  // Optional
 options.rp.id = "https://example.org"
-options.rp.name = ""
-        
-        if let iconURL = self.rpIconURLText.text {
-            if !iconURL.isEmpty {
-                options.rp.icon = iconURL
-            }
-        }
-        
-options.attestation = attestation
+options.rp.name = "your_service_name"
+options.rp.icon = yourServiceIconURL // Optional
+options.attestation = .required // (choose from .required, .preferred, .discouraged)
 options.addPubKeyCredParam(alg: .es256)
 options.authenticatorSelection = AuthenticatorSelectionCriteria(
-    requireResidentKey: requireResidentKey,
+    requireResidentKey: requireResidentKey, // this flag is ignored by InternalAuthenticator
     userVerification: verification
 )
 
