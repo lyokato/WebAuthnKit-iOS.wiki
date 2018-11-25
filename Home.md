@@ -34,7 +34,6 @@ self.webAuthnClient = WebAuthnClient(
 
 ## Credential Registration Flow
 
-
 With a flow which is described in following documents, 
 WebAuthnClient creates a credential if success.
 
@@ -59,7 +58,7 @@ options.authenticatorSelection = AuthenticatorSelectionCriteria(
     userVerification: verification
 )
 
-client.create(options).then { credential in
+self.webAuthnClient.create(options).then { credential in
   // sent parameters to your server
 }.catch { error in
   // error handling
@@ -83,12 +82,12 @@ firstly {
 
 }.then { response in
 
-  let options = self.createOptionsFromResponse(response)
+  let options = self.createCreationOptionsFromHTTPResponse(response)
   self.webAuthnClient.create(options)
 
 }.then { credential in
 
-  let requet = self.createHTTPRequestFromCredential(credential)
+  let request = self.createHTTPRequestFromCredential(credential)
   self.yourServiceHTTPClient.postdRegistrationCredential(request)
 
 }.done { resp
@@ -110,31 +109,57 @@ self.webAuthnClient.cancel()
 
 `WAKError.cancelled` will be dispatched as an Error of waiting Promise.
 
-## AUTHENTICATION
+### AUTHENTICATION
 
-認証時も登録時と同じように、ほぼJavaScriptのAPIと同じような書き方が出来ます。
+With a flow which is described in following documents, 
+WebAuthnClient finds credentials, let user to select one (if multiple), and signs the response with it.
+
+- https://www.w3.org/TR/webauthn/#getAssertion
+- https://www.w3.org/TR/webauthn/#op-get-assertion
+
+```swift
+var options = PublicKeyCredentialRequestOptions()
+options.challenge = Bytes.fromHex(challenge) // must be Array<UInt8>
+options.rpId = "https://example.org"
+options.userVerification = .required // (choose from .required, .preferred, .discouraged)
+options.addAllowCredential(
+    credentialId: Bytes.fromHex(credId),
+    transports:   [.internal_]
+)
+
+self.webAuthnClient.get(options).then { assertion in 
+  // send parameters to your server
+}.catch {
+  // error handling
+}
+```
+
+
+You may want to write whole assertion process like following.
 
 ```swift
 
 firstly {
 
-  YourServiceHTTPClient.getAuthenticationOptions()
+  self.yourServiceHTTPClient.getAuthenticationOptions()
 
-}.then { options in
-
-  fidoClient.get(options)
+}.then { response in
+  
+  let options = self.createRequestOptionsFromHTTPResponse(response)
+  self.webAuthnClient.get(options)
 
 }.then { assertion in
 
-  YourServiceHTTPClient.postAssertion(assertion)
+  let request = self.createHTTPRequestFromAssertion(assertion)
+  self.yourServiceHTTPClient.postAssertion(request)
 
 }.done {
 
-  // 認証成功をUIに反映させる
+  // show completion message on UI
 
 }.catch { error in
 
-  // ...エラー処理
+  // error handling
 
 }
 
