@@ -35,7 +35,7 @@ Add `Privacy - Face ID Usage Description (NSFaceIDUsageDescription)` item, and w
 
 ![webauthn_plist](https://user-images.githubusercontent.com/30877/48976918-3d2e2480-f0d3-11e8-8c8a-2406fd36d189.png)
 
-### Setup your client
+### Setup your WebAuthnClient
 
 At first, compose your client object like following.
 
