@@ -88,30 +88,33 @@ client.create(options).then { credential in
 Each option-parameter corresponds to JavaScript API implemented on web-browsers.
 
 
-**WebAuthnKit**は **PromiseKit** を採用していて、**WebAuthnClient** の`create`メソッドは`Promise`を返します。
+### Flow With Promise
 
-PromiseKitを使った全体の流れは以下のように記述できるでしょう。
+WebAuthnKit currently adopt PromiseKit, so, 
+whole registration process can be written like this.
 
 ```swift
 firstly {
 
-  YourServiceHTTPClient.getRegistrationOptions()
+  self.yourServiceHTTPClient.getRegistrationOptions()
 
-}.then { options in
+}.then { response in
 
-  fidoClient.create(options)
+  let options = self.createOptionsFromResponse(response)
+  self.webAuthnClient.create(options)
 
 }.then { credential in
 
-  YourServiceHTTPClient.postdRegistrationCredential(credential)
+  let requet = self.createHTTPRequestFromCredential(credential)
+  self.yourServiceHTTPClient.postdRegistrationCredential(request)
 
 }.done { resp
 
-  // 登録完了の旨をUIに反映
+   // show completion message on UI
 
 }.catch { error in
 
-  // ...エラー処理
+  // error handling
 
 }
 ```
