@@ -127,8 +127,7 @@ If you would like to stop while client is in progress, you can call `cancel` met
 self.webAuthnClient.cancel()
 ```
 
-待機中のPromiseのエラーとして、`WAKError.cancelled`がディスパッチされます。
-
+`WAKError.cancelled` will be dispatched as an Error of waiting Promise.
 
 ## AUTHENTICATION
 
