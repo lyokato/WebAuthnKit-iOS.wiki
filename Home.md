@@ -60,6 +60,12 @@ options.authenticatorSelection = AuthenticatorSelectionCriteria(
 
 self.webAuthnClient.create(options).then { credential in
   // sent parameters to your server
+
+  // credential.id
+  // credential.rawId
+  // credential.response.attestationObject
+  // credential.response.clientDataJSON
+
 }.catch { error in
   // error handling
 }
@@ -129,6 +135,14 @@ options.addAllowCredential(
 
 self.webAuthnClient.get(options).then { assertion in 
   // send parameters to your server
+
+  // assertion.id
+  // assertion.rawId
+  // assertion.response.authenticatorData
+  // assertion.response.signature
+  // assertion.response.userHandle
+  // assertion.response.clientDataJSON
+
 }.catch {
   // error handling
 }
