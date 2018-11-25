@@ -6,9 +6,7 @@ I'll translate this document into English, later.
 
 This library provides you a way to handle WebAuthn flow easily.
 
-https://www.w3.org/TR/webauthn/
-
-
+W3C Web Authentication API (a.k.a. WebAuthN / FIDO 2.0) 
 
 ## Getting Started
 
@@ -161,7 +159,12 @@ firstly {
 
 InternalAuthenticator forces to use resident-key.
 
-## LICENSE
+## See Also
+
+- https://www.w3.org/TR/webauthn/
+- https://fidoalliance.org/specs/fido-v2.0-rd-20170927/fido-client-to-authenticator-protocol-v2.0-rd-20170927.html
+
+## License
 
 MIT-LICENSE
 
