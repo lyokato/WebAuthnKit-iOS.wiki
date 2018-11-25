@@ -8,7 +8,7 @@ This library provides you a way to handle WebAuthn flow easily.
 
 https://www.w3.org/TR/webauthn/
 
-## 未実装の機能
+## Features not implemented yet
 
 - [ ] Token Binding
 - [ ] Extensions
@@ -21,7 +21,7 @@ https://www.w3.org/TR/webauthn/
 
 ## Resident Key
 
-このライブラリではResidentKeyのみをサポートします。
+This library force to use resident-key
 
 ## Getting Started
 
